@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 电脑怎么翻墙？Windows、Mac 全局还是分流、浏览器插件和办公网络的坑</title>
+<meta name="description" content="电脑科学上网手册：Windows 和 Mac 客户端从哪装、系统拦截怎么放行，全局和分流怎么选，系统代理和虚拟网卡模式的区别，命令行和开发工具为什么不走代理，浏览器 VPN 插件的风险，公司电脑和办公网络要注意什么，连不上时的排查顺序。">
+<meta name="keywords" content="电脑翻墙,Windows VPN,Mac翻墙,电脑科学上网,全局还是分流,浏览器VPN插件,翻墙软件电脑版">
+<link rel="canonical" href="https://chinesevpn.github.io/pc-vpn-china/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chinesevpn.github.io/pc-vpn-china/">
+<meta property="og:title" content="2026 电脑怎么翻墙？Windows、Mac 全局还是分流、浏览器插件和办公网络的坑">
+<meta property="og:description" content="客户端安装与系统拦截、全局和分流、系统代理与虚拟网卡、浏览器 VPN 插件的风险、公司电脑和办公网络、排查顺序。">
+<meta property="og:locale" content="zh_CN">
+<meta name="robots" content="index,follow">
+<style>
+:root{--bg:#f7f5f6;--card:#fff;--ink:#2a1e22;--muted:#6b5c61;--line:#eadde1;--accent:#be123c;--accent-soft:#fdecef;--ok:#2f7d4f;--bad:#c92a2a}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{padding:48px 0 30px;border-bottom:3px solid var(--accent)}
+header h1{margin:0 0 12px;font-size:28px;line-height:1.4;letter-spacing:.5px}
+header p{margin:0;color:var(--muted);font-size:15px}
+.status{display:inline-block;margin-top:16px;background:var(--accent-soft);color:var(--accent);border:1px solid #f5c2cd;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+.meta{margin-top:10px;font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+h2{font-size:21px;margin:44px 0 14px;line-height:1.4}
+h2::before{content:"";display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:2px;margin-right:10px;vertical-align:middle}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:26px 0;font-size:15px}
+.toc ol{margin:6px 0 0;padding-left:20px}
+.toc li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;min-width:120px}
+th{background:#fbeef1}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.live{background:var(--card);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 18px;margin:12px 0}
+.live b{color:var(--accent)}
+ol.steps{counter-reset:s;list-style:none;padding-left:0}
+ol.steps li{counter-increment:s;position:relative;padding-left:42px;margin:14px 0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.check{list-style:none;padding-left:0}
+.check li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px 10px 40px;margin:8px 0;position:relative}
+.check li::before{content:"☐";position:absolute;left:14px;top:10px;color:var(--accent);font-size:18px;line-height:1.5}
+.dont li{margin:8px 0}
+.dont li strong{color:var(--bad)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0}
+.note{color:var(--muted);font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer;padding:6px 0}
+details p{margin:4px 0 10px;color:var(--muted)}
+.promo{background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:16px 20px;margin:26px 0 0}
+.promo .tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:2px}
+.promo p{margin:8px 0}
+.promo .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:7px 18px;margin:4px 0}
+.promo .note{margin:6px 0 0}
+footer{margin-top:48px;padding:24px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+<style>code{background:#f3eef0;border-radius:4px;padding:1px 5px;font-size:14px}</style>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "2026 电脑怎么翻墙？Windows、Mac 全局还是分流、浏览器插件和办公网络的坑",
+"inLanguage": "zh-CN",
+"datePublished": "2026-11-27",
+"dateModified": "2026-11-27",
+"author": {
+"@type": "Person",
+"name": "科学上网手册合集"
+},
+"description": "电脑科学上网手册：Windows 和 Mac 客户端从哪装、系统拦截怎么放行，全局和分流怎么选，系统代理和虚拟网卡模式的区别，命令行和开发工具为什么不走代理，浏览器 VPN 插件的风险，公司电脑和办公网络要注意什么，连不上时的排查顺序。"
+}
+</script>
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "电脑翻墙用全局模式还是分流模式？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "日常用分流（规则模式、智能模式），国内网站直连、国外网站走代理，国内网站速度和网银支付都不受影响。全局模式所有流量都走代理，国内网站会变慢，网银可能要多验证。某个国外网站打不开时，可以临时切全局排查。"
+}
+},
+{
+"@type": "Question",
+"name": "开着 VPN 浏览器能上外网，命令行和 git 却不行怎么办？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "客户端用的是「系统代理」模式时，只有听系统设置的软件才走代理，命令行工具大多不听。打开客户端的虚拟网卡（TUN、增强模式）；没有的话，在终端里设置 HTTP_PROXY 和 HTTPS_PROXY 环境变量，指向客户端的本地代理地址，git 也可以单独设代理。"
+}
+},
+{
+"@type": "Question",
+"name": "关掉翻墙软件后电脑上不了网怎么办？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "多半是客户端退出时没把系统代理改回去。Windows 在「设置 → 网络和 Internet → 代理」把「使用代理服务器」关掉；Mac 在「系统设置 → 网络 → 详细信息 → 代理」把勾去掉。"
+}
+},
+{
+"@type": "Question",
+"name": "浏览器里的免费 VPN 插件能用吗？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "不建议。插件能读到浏览器里的网页内容，2025 年 12 月就曝出 Chrome 商店里 600 多万人安装、带精选标志的 Urban VPN Proxy 在收集用户和 AI 的对话。而且插件只管浏览器，电脑上的其他软件不走它。用工具官网的独立客户端。"
+}
+},
+{
+"@type": "Question",
+"name": "能用公司电脑或者公司网络翻墙吗？",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "别。公司网络出口可能有上网行为管理设备，按账号关联到人；公司电脑可能装了终端管理软件，IT 能看到你装了什么、连了哪里。要用就用自己的电脑，连自己的手机热点或家里宽带。"
+}
+}
+]
+}
+</script>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<h1>2026 电脑怎么翻墙？<br>全局还是分流、浏览器插件和办公网络的坑</h1>
+<p>手机上翻墙，装个 App 点一下就完了；电脑上的问题多得多：开着 VPN 网页能打开、命令行却不行，关了客户端整台电脑上不了网，公司电脑装上就被 IT 找。这份手册只讲 Windows 和 Mac：客户端怎么装、模式怎么选、浏览器插件为什么别碰、办公网络要注意什么、连不上怎么查。</p>
+<div class="meta">最后核实：2026 年 11 月 27 日 · 长期更新 · <a href="https://github.com/chinesevpn/pc-vpn-china">GitHub 版</a></div>
+</div>
+</header>
+
+<main class="wrap">
+
+<aside class="promo">
+<p><span class="tag">推广</span><strong>我自己在用的：海连 VPN</strong></p>
+<p>一键连接，断线自动切到别的节点，有真人客服可以问；19 元起，支付宝、微信都能付；注册送体验时长，从第一次连接才开始计时。</p>
+<a class="btn" href="https://hailianvpn.com/api/aff/click/HLFUWEAR" rel="sponsored nofollow">去官网领免费体验</a>
+<p class="note">缺点也写在这：冷门地区节点少，敏感期最严的那几天它一样会波动，没有 Linux 客户端。为什么选它，见下文<a href="#mine">我自己的方案</a>。</p>
+</aside>
+
+<nav class="toc">
+<strong>目录</strong>
+<ol>
+<li><a href="#verdict">先说结论</a></li>
+<li><a href="#install">客户端从哪装，系统拦了怎么办</a></li>
+<li><a href="#mode">全局还是分流：日常用分流</a></li>
+<li><a href="#proxy">网页能开，命令行和有些软件不行：系统代理和虚拟网卡</a></li>
+<li><a href="#browser">浏览器 VPN 插件：最该小心的地方</a></li>
+<li><a href="#office">公司电脑和办公网络</a></li>
+<li><a href="#trouble">连不上的时候，电脑上先查这几项</a></li>
+<li><a href="#mine">我自己的方案</a></li>
+<li><a href="#faq">常见问题 FAQ</a></li>
+</ol>
+</nav>
+
+<section id="verdict">
+<h2>先说结论</h2>
+<ul>
+<li><strong>电脑上用独立客户端，从工具官网下</strong>，别用破解版，也别拿浏览器里的免费 VPN 插件当梯子。</li>
+<li><strong>日常用分流（规则模式）</strong>，国内网站直连，国外网站走代理；全局模式只在排查问题时临时开。</li>
+<li><strong>网页能开、命令行和某些软件不行，多半是「系统代理」模式的局限</strong>，不是工具坏了，下面有办法。</li>
+<li><strong>公司的电脑和公司的网，两样都别拿来翻墙。</strong>要用就用自己的电脑，连自己的手机热点或家里宽带。</li>
+</ul>
+</section>
+
+<section id="install">
+<h2>客户端从哪装，系统拦了怎么办</h2>
+<p>电脑上的翻墙工具，正经的都有 Windows 和 Mac 客户端，从工具自己的官网下。官网地址从工具客服、你手机上已经在用的 App 里拿，别从搜索结果里点，排在前面的「官网」有不少是仿冒站。</p>
+<p>装的时候系统多半会拦一下，这是正常的：</p>
+<ul>
+<li><strong>Windows</strong>：弹出蓝色的「Windows 已保护你的电脑」，点「更多信息」，确认发布者和文件名没问题，再点「仍要运行」。第一次连接时如果防火墙问要不要允许它访问网络，选允许；</li>
+<li><strong>Mac</strong>：提示「无法打开，因为无法验证开发者」时，到「系统设置 → 隐私与安全性」，往下翻能看到刚才被拦的那个 App，点「仍要打开」。第一次连接时如果系统问要不要添加 VPN 配置，选允许；</li>
+<li><strong>杀毒软件</strong>：有的安全软件会把翻墙客户端的文件当成风险隔离掉，表现是装好了却打不开，或者用着用着突然没了。确认是官网下的包，就把它加进信任列表。</li>
+</ul>
+<p>反过来，<strong>「破解版」「绿色版」「永久免费版」一律别装</strong>。翻墙客户端能看到你所有的上网流量，改过的安装包里加了什么，你没法知道。</p>
+</section>
+
+<section id="mode">
+<h2>全局还是分流：日常用分流</h2>
+<p>大多数客户端都有两种模式，名字不一样，意思差不多：</p>
+<ul>
+<li><strong>分流（也叫规则模式、智能模式）</strong>：国内网站直接连，国外网站走代理。国内网站速度不受影响，网银、视频网站、公司内网这些照常用，日常就开这个；</li>
+<li><strong>全局</strong>：所有流量都走代理，国内网站也绕一圈出去再回来，会变慢；网银、支付这类网站看到你突然「在国外」登录，可能要你多验证一次。</li>
+</ul>
+<p>我的用法是：平时一直开分流；遇到某个国外网站打不开，临时切到全局试一下，能开了，说明是分流规则没覆盖到这个网站，切回分流，把这个网站反馈给客服或者在客户端里手动加规则。别为了省事一直开全局。</p>
+</section>
+
+<section id="proxy">
+<h2>网页能开，命令行和有些软件不行：系统代理和虚拟网卡</h2>
+<p>这是电脑上最常见、也最让人摸不着头脑的问题。原因在于客户端接管流量有两种做法：</p>
+<ul>
+<li><strong>系统代理</strong>：客户端在系统设置里登记一个代理地址，愿意听系统设置的软件才会走它。浏览器基本都听，但很多软件不听：命令行里的 git、npm、pip，一部分游戏和桌面软件，Windows 上的 WSL，都可能直接绕过去；</li>
+<li><strong>虚拟网卡（也叫 TUN 模式、增强模式）</strong>：客户端在系统里加一块虚拟网卡，所有软件的流量都从它过，不管软件听不听系统设置。</li>
+</ul>
+<p>所以「浏览器能开、终端不行」，先看客户端有没有虚拟网卡或增强模式，有就打开。没有的话，写代码的人可以给命令行单独设代理：在终端里设置 <code>HTTP_PROXY</code> 和 <code>HTTPS_PROXY</code> 两个环境变量，指向客户端的本地代理地址和端口（一般在客户端设置里能看到，形如 127.0.0.1 加端口号）；git 也可以用 <code>git config --global http.proxy</code> 单独设。用完不想走代理了，记得把这些设置撤掉，不然客户端一关，命令行就全连不上。</p>
+<p>还有一种相反的情况：<strong>关了客户端，整台电脑都上不了网</strong>。多半是客户端退出时没把系统代理改回去。Windows 在「设置 → 网络和 Internet → 代理」，把手动设置里的「使用代理服务器」关掉；Mac 在「系统设置 → 网络」，点你在用的网络后面的「详细信息」，在「代理」里把勾都去掉。</p>
+</section>
+
+<section id="browser">
+<h2>浏览器 VPN 插件：最该小心的地方</h2>
+<p>浏览器商店里搜「VPN」，能搜出一大片免费插件，评分高、装的人多，看着很靠谱。我的建议是别用它们翻墙，原因有两个。</p>
+<p><strong>一是它能看到的东西太多。</strong>插件装进浏览器，网页上的内容它都能读。2025 年 12 月，安全公司 Koi Security 发现，Chrome 商店里带「精选」标志、600 多万人安装的 Urban VPN Proxy，从 2025 年 7 月的一次自动更新开始，悄悄收集用户和 ChatGPT、Claude、Gemini、Copilot、DeepSeek 等 AI 的对话，发回给母公司旗下的数据公司；同一家的另外几个插件也有同样的代码，加上 Edge 商店，总共波及 800 多万用户。「免费」「精选」「评分高」，一个都不代表安全。</p>
+<p><strong>二是它只管浏览器。</strong>就算插件本身没问题，它也只管浏览器里打开的网页，电脑上的其他软件一概不走它。Firefox 161 新加的内置免费 VPN 也是这个性质：把 Firefox 的流量转到 Mozilla 的代理上，要登录 Mozilla 账号，在支持的地区分批开放。它在国内能不能用，我没查到任何说法，别指望它。</p>
+<p>要区分一种情况：像「代理切换」这类插件，本身不翻墙，只是配合你电脑上已经在跑的客户端，按网站选走不走代理。这类插件选开源、装的人多的就行，它解决的是「怎么分」，不是「怎么翻」。</p>
+<p class="note">参考：<a href="https://www.malwarebytes.com/blog/news/2025/12/chrome-extension-slurps-up-ai-chats-after-users-installed-it-for-privacy" rel="nofollow">Malwarebytes：为了隐私装的 Chrome 插件，在收集你的 AI 对话（2025 年 12 月 18 日，英文）</a> · <a href="https://cyberinsider.com/firefox-161-built-in-vpn-site-controls/" rel="nofollow">CyberInsider：Firefox 161 内置 VPN 加入按网站设置（2026 年 11 月 25 日，英文）</a></p>
+</section>
+
+<section id="office">
+<h2>公司电脑和办公网络</h2>
+<p>这一节写给上班族。电脑翻墙和手机最大的不同，是很多人用的是公司的电脑、连的是公司的网。</p>
+<ul>
+<li><strong>公司的网</strong>：出口上很可能装了上网行为管理设备，这两个月好几份公开招标文件里，学校、医院、机关都在买专门查「跨境 VPN」的设备和服务，而且是按上网账号「关联到人」。详细见<a href="https://chinesevpn.github.io/china-vpn-not-working/#campus">校园网、单位网为什么更容易被查</a>；</li>
+<li><strong>公司的电脑</strong>：不少公司装了终端管理软件，你装了什么、开着什么、连了哪里，IT 那边可能都看得到。这跟网络出口查不查无关，换了家里的网也一样；</li>
+<li><strong>公司自己的跨境专线或者 VPN</strong>：有的外贸、跨国公司会给员工开合规的访问渠道，这是公司批的，用它没问题，但别把自己的翻墙工具装到同一台电脑上混着用。</li>
+</ul>
+<p>最省心的做法：<strong>翻墙用自己的电脑，连自己的手机热点或者家里宽带</strong>。在办公室，宁可开手机热点。</p>
+</section>
+
+<section id="trouble">
+<h2>连不上的时候，电脑上先查这几项</h2>
+<ol class="steps">
+<li>关掉客户端，用浏览器打开一个国内网站。打不开的话，先按上面「关了客户端整台电脑上不了网」那段把系统代理改回去；</li>
+<li>看一眼系统时间，时间不准会导致连接握手失败。Windows 在「设置 → 时间和语言」打开自动设置时间，Mac 在「系统设置 → 通用 → 日期与时间」打开自动设置；</li>
+<li>回到客户端换节点、在分流和全局之间切一下；</li>
+<li>只有浏览器不行：先把浏览器里的 VPN、代理类插件全部停用再试，插件和客户端抢着接管很常见；再清一下 DNS 缓存，Windows 在命令提示符里运行 <code>ipconfig /flushdns</code>；</li>
+<li>只有命令行或某个软件不行：按上面「系统代理和虚拟网卡」那一节处理；</li>
+<li>客户端打不开或者突然没了：看看是不是被杀毒软件隔离了；</li>
+<li>还是不行，看看是不是赶上了敏感期，按<a href="https://chinesevpn.github.io/china-vpn-not-working/">敏感期自救手册</a>的排查顺序来。</li>
+</ol>
+</section>
+
+<section id="mine">
+<h2>我自己的方案</h2>
+<div class="box">
+<p>我电脑上用的是<a href="https://hailianvpn.com/api/aff/click/HLFUWEAR" rel="sponsored nofollow">海连 VPN</a>，Windows 和 Mac 都有客户端，从官网下。电脑上我最看重的是一键连上，不用自己导订阅、配规则；开着它国内网站照常访问（智能分流），不用来回切；断线会自动切到别的节点。19 元起，支付宝、微信能付；一个账号三台设备，电脑、手机、平板可以一起用。</p>
+<p>缺点也写清楚：客户端是 Windows、Mac、iPhone、安卓四端，没有 Linux 版；冷门地区（南美、非洲）节点少；敏感期最严的那几天它一样会波动。</p>
+</div>
+</section>
+
+<section id="faq">
+<h2>常见问题 FAQ</h2>
+<details><summary>电脑翻墙用全局模式还是分流模式？</summary><p>日常用分流（规则模式、智能模式），国内网站直连、国外网站走代理，国内网站速度和网银支付都不受影响。全局模式所有流量都走代理，国内网站会变慢，网银可能要多验证。某个国外网站打不开时，可以临时切全局排查。</p></details>
+<details><summary>开着 VPN 浏览器能上外网，命令行和 git 却不行怎么办？</summary><p>客户端用的是「系统代理」模式时，只有听系统设置的软件才走代理，命令行工具大多不听。打开客户端的虚拟网卡（TUN、增强模式）；没有的话，在终端里设置 HTTP_PROXY 和 HTTPS_PROXY 环境变量，指向客户端的本地代理地址，git 也可以单独设代理。</p></details>
+<details><summary>关掉翻墙软件后电脑上不了网怎么办？</summary><p>多半是客户端退出时没把系统代理改回去。Windows 在「设置 → 网络和 Internet → 代理」把「使用代理服务器」关掉；Mac 在「系统设置 → 网络 → 详细信息 → 代理」把勾去掉。</p></details>
+<details><summary>浏览器里的免费 VPN 插件能用吗？</summary><p>不建议。插件能读到浏览器里的网页内容，2025 年 12 月就曝出 Chrome 商店里 600 多万人安装、带精选标志的 Urban VPN Proxy 在收集用户和 AI 的对话。而且插件只管浏览器，电脑上的其他软件不走它。用工具官网的独立客户端。</p></details>
+<details><summary>能用公司电脑或者公司网络翻墙吗？</summary><p>别。公司网络出口可能有上网行为管理设备，按账号关联到人；公司电脑可能装了终端管理软件，IT 能看到你装了什么、连了哪里。要用就用自己的电脑，连自己的手机热点或家里宽带。</p></details>
+</section>
+
+</main>
+
+<footer class="wrap">
+<p>本手册长期更新，Windows、Mac 的设置位置有变化会补上，也欢迎到 <a href="https://github.com/chinesevpn/pc-vpn-china">GitHub 仓库</a>的 Issue 里说说你的系统版本和遇到的情况。</p>
+<p>相关手册：<a href="https://chinesevpn.github.io/china-vpn-not-working/">VPN 连不上？敏感期自救手册</a> · <a href="https://chinesevpn.github.io/iphone-vpn-china/">iPhone 怎么翻墙</a> · <a href="https://chinesevpn.github.io/android-vpn-china/">安卓手机怎么翻墙</a> · <a href="https://chinesevpn.github.io/chatgpt-vpn-guide/">在中国用 ChatGPT / Claude / Gemini</a> · <a href="https://chinesevpn.github.io/letsvpn-alternative/">快连不能用了怎么办</a></p>
+<p><a href="https://chinesevpn.github.io/">← 回到手册合集</a></p>
+<p style="opacity:.8">*文中含推广链接，设置和排查方法对任何工具都适用。</p>
+</footer>
+
+</body>
+</html>
